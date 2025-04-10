@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  lgvt-api-gateway:
+    image: mcr.microsoft.com/devcontainers/java:1-21-bullseye
+    container_name: lgvt-api-gateway
+    networks:
+      - lgvt-network
+    volumes:
+      - ..:/workspaces:cached
+    command: sleep infinity  # Let devcontainer take over
+
+networks:
+  lgvt-network:
+    external: true

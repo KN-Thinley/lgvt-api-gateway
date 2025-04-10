@@ -1,0 +1,15 @@
+{
+  "name": "lgvt-api-gateway",
+  "dockerComposeFile": "./docker-compose.yml",
+  "service": "lgvt-api-gateway",
+  "workspaceFolder": "/workspaces",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true",
+      "installGradle": "false"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers-extra/features/springboot-sdkman:2": {}
+  }
+}

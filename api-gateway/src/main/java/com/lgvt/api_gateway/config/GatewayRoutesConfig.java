@@ -17,6 +17,11 @@ public class GatewayRoutesConfig {
             .path("/api/auth/**") // Frontend will call this
             .uri("lb://USER-SERVICE")) // Internally forwards to the service registered with Eureka
 
+        // Route for CANDIDATE-SERVICE
+        .route("candidate-service", r -> r
+            .path("/api/candidates/**")
+            .uri("lb://CANDIDATE-SERVICE"))
+            
         // Add more routes here for other services
 
         .build();

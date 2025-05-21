@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class RouterValidator {
-    public static final List<String> openEndpoints = List.of("/api/auth/login");
+    public static final List<String> openEndpoints = List.of("/api/auth/**", "/api/voting/**");
 
     public Predicate<ServerHttpRequest> isSecured = request -> openEndpoints.stream()
             .noneMatch(uri -> request.getURI().getPath().contains(uri));

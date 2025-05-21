@@ -27,6 +27,16 @@ public class GatewayRoutesConfig {
             .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
             .uri("lb://CANDIDATE-SERVICE"))
 
+        .route("ballot-service", r -> r
+            .path("/api/ballot/**")
+            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+            .uri("lb://BALLOT-SERVICE"))
+        
+        .route("voting-service", r -> r
+            .path("/api/voting/**")
+            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+            .uri("lb://VOTING-SERVICE"))
+
         // Add more routes here for other services
 
         .build();

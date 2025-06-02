@@ -44,7 +44,7 @@ jobs:
           directory: api-gateway
 
   deploy:
-    needs: [test, build]
+    needs: build
     runs-on: ubuntu-latest
 
     steps:

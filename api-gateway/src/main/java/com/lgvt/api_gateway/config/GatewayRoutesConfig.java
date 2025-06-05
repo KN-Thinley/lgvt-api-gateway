@@ -8,37 +8,41 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class GatewayRoutesConfig {
-  @Autowired
-  private AuthenticationFilter filter;
+    @Autowired
+    private AuthenticationFilter filter;
 
-  @Bean
-  public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
-    return builder.routes()
+    @Bean
+    public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
+        return builder.routes()
 
-        // Route for USER-SERVICE
-        .route("user-service", r -> r
-            .path("/api/auth/**") // Frontend will call this
-            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
-            .uri("lb://USER-SERVICE")) // Internally forwards to the service registered with Eureka
+                // Route for USER-SERVICE
+                .route("user-service", r -> r
+                        .path("/api/auth/**") // Frontend will call this
+                        .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+                        .uri("lb://USER-SERVICE")) // Internally forwards to the service registered with Eureka
 
-        // Route for CANDIDATE-SERVICE
-        .route("candidate-service", r -> r
-            .path("/api/candidates/**")
-            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
-            .uri("lb://CANDIDATE-SERVICE"))
+                // Route for CANDIDATE-SERVICE
+                .route("candidate-service", r -> r
+                        .path("/api/candidates/**")
+                        .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+                        .uri("lb://CANDIDATE-SERVICE"))
 
-        .route("ballot-service", r -> r
-            .path("/api/ballot/**")
-            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
-            .uri("lb://BALLOT-SERVICE"))
-        
-        .route("voting-service", r -> r
-            .path("/api/voting/**")
-            .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
-            .uri("lb://VOTING-SERVICE"))
+                .route("ballot-service", r -> r
+                        .path("/api/ballot/**")
+                        .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+                        .uri("lb://BALLOT-SERVICE"))
 
-        // Add more routes here for other services
+                .route("voting-service", r -> r
+                        .path("/api/voting/**")
+                        .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+                        .uri("lb://VOTING-SERVICE"))
 
-        .build();
-  }
+                .route("audit-log-service", r -> r
+                        .path("/api/audits/**")
+                        .filters(f -> f.filter(filter)) // Apply the AuthenticationFilter
+                        .uri("lb://AUDIT-LOG-SERVICE"))
+
+                // Add more routes here for other services
+                .build();
+    }
 }

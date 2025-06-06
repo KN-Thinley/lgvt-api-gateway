@@ -1,3 +1,18 @@
+# version: '3.8'
+# services:
+#   lgvt-api-gateway:
+#     image: mcr.microsoft.com/devcontainers/java:1-21-bullseye
+#     container_name: lgvt-api-gateway
+#     networks:
+#       - lgvt-network
+#     volumes:
+#       - ..:/workspaces:cached
+#     command: sleep infinity  # Let devcontainer take over
+
+# networks:
+#   lgvt-network:
+#     external: true
+
 version: '3.8'
 services:
   lgvt-api-gateway:
@@ -8,6 +23,20 @@ services:
     volumes:
       - ..:/workspaces:cached
     command: sleep infinity  # Let devcontainer take over
+    environment:
+      - spring.redis.host=redis
+      - spring.redis.port=6379
+      # Remove spring.redis.password if you want no password for local dev
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    networks:
+      - lgvt-network
+    ports:
+      - "6379:6379"
+    # For a password, uncomment the next line and set your password
+    # command: ["redis-server", "--requirepass", "yourpassword"]
 
 networks:
   lgvt-network:

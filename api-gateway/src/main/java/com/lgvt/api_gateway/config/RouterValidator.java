@@ -20,7 +20,7 @@ public class RouterValidator {
                         "/api/auth/exists/**", "/api/auth/userexists/**", "/api/voting/exists/**",
                         "/api/voting/active", "/api/ballot/exists/{id}", "/api/ballot/voter/{voterId}/status",
                         "/api/ballot/voter/{voterId}/election/{electionId}/exists", "/api/voting/evm-votes/**",
-                        "/api/candidates/election/{electionId}/location");
+                        "/api/candidates/election/{electionId}/location", "/api/voting/vote/**", "/api/voting/demographics/**");
 
         private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
